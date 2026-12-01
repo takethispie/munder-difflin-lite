@@ -138,6 +138,13 @@ export const HIVE_IGNORE_LINES: string[] = [
   // is on (shared/codexMemory.ts). Rewritten every mine pass, and it can hold
   // what the person chose to share with search only: never history.
   '/agents/*/codex-memory.md',
+  // 1 Dec 2026: an agent's pi credentials (main/hive.ts seedPiAuth copies the
+  // person's own pi logins into the agent's private pi dir so a model the app
+  // offers is a model the agent can reach). auth.json holds LIVE OAuth tokens —
+  // access and refresh — so it must never ride in a hive commit, exactly like the
+  // broker handle below. Anchored at .pi-agent/ so a pi config that merely looks
+  // like a credential is still versioned.
+  '/agents/*/.pi-agent/auth.json',
   '/backups/',
   '/bin/runtime/md-hook-*.cmd',
   // 0.5.5, Plan E: SQLite's live side files. A scan could catch them mid write,
@@ -167,6 +174,10 @@ export const AGENT_IGNORE_LINES: string[] = [
   '.codex/',
   // 0.5.5: the broker handle (main/brokerAccess.ts). A live token, never history.
   '.broker',
+  // 1 Dec 2026: pi's credentials for this agent (main/hive.ts seedPiAuth). Live
+  // OAuth tokens, so never history — and never mined into MemPalace either, which
+  // is the other thing this list feeds.
+  '.pi-agent/auth.json',
   // A file gateway handle an earlier build wrote. Same rule.
   '.cloud',
 ];

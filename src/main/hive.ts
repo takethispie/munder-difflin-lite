@@ -4006,8 +4006,66 @@ export class HiveManager {
           if ((e as NodeJS.ErrnoException).code !== 'ENOENT') console.error(`[hive] installPiHooks copy ${fileName} failed:`, e);
         }
       }
+
+      // THE USER'S OWN PI LOGINS TRAVEL WITH THE AGENT (founder, 1 Dec 2026).
+      //
+      // The hive gives every agent a PRIVATE pi dir (PI_CODING_AGENT_DIR), so an
+      // agent inherits this install's extensions and model catalog but NO
+      // credential — pi inside the hive printed "no api key for openrouter" while
+      // the very same `pi` in the person's own terminal worked, because the
+      // model had been reachable all along. Nor is there a key to paste into
+      // Settings: pi's OpenRouter credential is OAuth (type/access/refresh/
+      // expires), which no API-key field can carry.
+      //
+      // SEEDED, NEVER MIRRORED. The copy is refreshed only when the USER's file is
+      // newer, which is what a fresh `/login` looks like. pi rewrites auth.json in
+      // place when it refreshes a token, so unconditionally copying would overwrite
+      // a freshly rotated refresh token with a spent one and lock out the agent —
+      // and symlinking the single file instead would let concurrent refreshes from
+      // thirteen agents race on the person's own credential. Copies also keep a
+      // compromised agent from touching the terminal's login.
+      //
+      // The file is a live token, so it is ignored by both gitignore lists
+      // (shared/hiveRepo.ts) and never mined into MemPalace.
+      this.seedPiAuth(join(userPiDir, 'auth.json'), join(home, 'auth.json'));
     } catch (e) { console.error('[hive] installPiHooks failed:', e); }
     return home;
+  }
+
+  /** Copy the person's pi credentials to an agent that has none (or has an older
+   *  copy). Best-effort by design: a failed copy must degrade to "the agent asks
+   *  for /login", never block the spawn. Returns whether it wrote. */
+  private seedPiAuth(from: string, to: string): boolean {
+    /** A provider map with at least one entry — the only shape worth keeping. */
+    const holdsProvider = (raw: string): boolean => {
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+        return Object.keys(parsed as object).length > 0;
+      } catch { return false; }
+    };
+    try {
+      const raw = readFileSync(from, 'utf8');
+      // Only copy something that actually holds a provider. An empty {} would
+      // shadow nothing but looks like "configured" to every later reader.
+      if (!holdsProvider(raw)) return false;
+      const theirs = statSync(from);
+      if (existsSync(to)) {
+        // An EMPTY agent file is never a reason to skip: the first run creates
+        // `{}`, which is newer than the person's login and would otherwise wedge
+        // every later spawn on "no api key". Only a file that already holds a
+        // provider, and is at least as new as the person's, wins.
+        const mine = readFileSync(to, 'utf8');
+        if (holdsProvider(mine) && statSync(to).mtimeMs >= theirs.mtimeMs) return false;
+      }
+      mkdirSync(dirname(to), { recursive: true });
+      writeFileSync(to, raw, { encoding: 'utf8', mode: 0o600 });
+      return true;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code !== 'ENOENT') console.error('[hive] seedPiAuth failed:', e);
+      return false;
+    }
   }
 
   /** OpenCode (anomalyco/opencode) bridge — god Decision 1 (native plugin, not proxy).
