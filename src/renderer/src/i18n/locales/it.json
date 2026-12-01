@@ -377,9 +377,9 @@
           "foot": "L'ufficio chiede a Slack i nuovi messaggi a intervalli regolari. Un messaggio arrivato mentre il portatile è in stop viene raccolto al controllo successivo."
         },
         "help": {
-          "polling": "Collega Slack, controllando i messaggi\n\n1. api.slack.com/apps › Create New App › From scratch. Chiamala Munder Difflin e scegli il tuo spazio di lavoro.\n2. OAuth & Permissions › Bot Token Scopes: aggiungi channels:history, groups:history, chat:write e files:read. Installa nello spazio di lavoro.\n3. Copia il Bot User OAuth Token (xoxb) nel campo Token del bot qui, e l'ID del canale in Canale.\n4. Invita il bot in quel canale: /invite @MunderDifflin\n5. Premi Prova connessione, poi Attiva. Niente Event Subscriptions, niente Request URL.",
-          "socket": "Collega Slack, restando connesso\n\n1. api.slack.com/apps › Create New App › From scratch. Chiamala Munder Difflin e scegli il tuo spazio di lavoro.\n2. OAuth & Permissions › Bot Token Scopes: aggiungi channels:history, groups:history, chat:write e files:read. Installa nello spazio di lavoro e copia il Bot User OAuth Token (xoxb) in Token del bot qui.\n3. Socket Mode › Enable Socket Mode. Basic Information › App Level Tokens › Generate, scope connections:write. Copia il token (xapp) in Token dell'app qui.\n4. Event Subscriptions › Enable Events › Subscribe to bot events: aggiungi message.channels e message.groups. Il Request URL non serve. Salva, e reinstalla se Slack lo chiede.\n5. Invita il bot nel canale: /invite @MunderDifflin, metti l'ID del canale in Canale, premi Prova connessione, poi Attiva.",
-          "webhook": "Collega Slack, lasciando che Slack chiami l'ufficio\n\n1. api.slack.com/apps › Create New App › From scratch. Chiamala Munder Difflin e scegli il tuo spazio di lavoro.\n2. Basic Information › Signing Secret: copialo nel campo Segreto di firma qui.\n3. OAuth & Permissions › Bot Token Scopes: aggiungi chat:write, channels:history e groups:history. Installa nello spazio di lavoro, poi copia il Bot User OAuth Token (xoxb) nel campo Token del bot qui.\n4. Premi avvia qui sotto per avviare il webhook e ottenere il tuo Request URL.\n5. Event Subscriptions › Enable Events › Request URL: incolla il Request URL da qui e aspetta la spunta verde di Slack.\n6. Event Subscriptions › Subscribe to bot events: aggiungi message.channels e message.groups.\n7. Event Subscriptions › Subscribe to events on behalf of users (se Slack lo chiede, aggiungi prima gli scope utente corrispondenti channels:history e groups:history): aggiungi message.channels e message.groups.\n8. Save Changes, reinstalla se Slack lo chiede, poi invita il bot nel tuo canale: /invite @MunderDifflin\n\nIl Request URL cambia a ogni avvio, quindi incollalo di nuovo dopo un riavvio."
+          "polling": "Collega Slack, controllando i messaggi\n\n1. api.slack.com/apps › Create New App › From scratch. Chiamala Munder Lite e scegli il tuo spazio di lavoro.\n2. OAuth & Permissions › Bot Token Scopes: aggiungi channels:history, groups:history, chat:write e files:read. Installa nello spazio di lavoro.\n3. Copia il Bot User OAuth Token (xoxb) nel campo Token del bot qui, e l'ID del canale in Canale.\n4. Invita il bot in quel canale: /invite @MunderDifflin\n5. Premi Prova connessione, poi Attiva. Niente Event Subscriptions, niente Request URL.",
+          "socket": "Collega Slack, restando connesso\n\n1. api.slack.com/apps › Create New App › From scratch. Chiamala Munder Lite e scegli il tuo spazio di lavoro.\n2. OAuth & Permissions › Bot Token Scopes: aggiungi channels:history, groups:history, chat:write e files:read. Installa nello spazio di lavoro e copia il Bot User OAuth Token (xoxb) in Token del bot qui.\n3. Socket Mode › Enable Socket Mode. Basic Information › App Level Tokens › Generate, scope connections:write. Copia il token (xapp) in Token dell'app qui.\n4. Event Subscriptions › Enable Events › Subscribe to bot events: aggiungi message.channels e message.groups. Il Request URL non serve. Salva, e reinstalla se Slack lo chiede.\n5. Invita il bot nel canale: /invite @MunderDifflin, metti l'ID del canale in Canale, premi Prova connessione, poi Attiva.",
+          "webhook": "Collega Slack, lasciando che Slack chiami l'ufficio\n\n1. api.slack.com/apps › Create New App › From scratch. Chiamala Munder Lite e scegli il tuo spazio di lavoro.\n2. Basic Information › Signing Secret: copialo nel campo Segreto di firma qui.\n3. OAuth & Permissions › Bot Token Scopes: aggiungi chat:write, channels:history e groups:history. Installa nello spazio di lavoro, poi copia il Bot User OAuth Token (xoxb) nel campo Token del bot qui.\n4. Premi avvia qui sotto per avviare il webhook e ottenere il tuo Request URL.\n5. Event Subscriptions › Enable Events › Request URL: incolla il Request URL da qui e aspetta la spunta verde di Slack.\n6. Event Subscriptions › Subscribe to bot events: aggiungi message.channels e message.groups.\n7. Event Subscriptions › Subscribe to events on behalf of users (se Slack lo chiede, aggiungi prima gli scope utente corrispondenti channels:history e groups:history): aggiungi message.channels e message.groups.\n8. Save Changes, reinstalla se Slack lo chiede, poi invita il bot nel tuo canale: /invite @MunderDifflin\n\nIl Request URL cambia a ogni avvio, quindi incollalo di nuovo dopo un riavvio."
         },
         "socket": {
           "label": "Resta connesso",
@@ -952,7 +952,7 @@
     },
     "persona": {
       "headline": "UN TUO CLONE, AL LAVORO 24/7",
-      "body": "Munder Difflin trasforma l'agente CLI che già usi in un tuo clone, che dirige un ufficio di agenti sempre attivi e continua a lavorare mentre sei via. Gestisce tutto ciò che li circonda: contesto, memoria, attività, trigger, ambiente, file e integrazioni.",
+      "body": "Munder Lite trasforma l'agente CLI che già usi in un tuo clone, che dirige un ufficio di agenti sempre attivi e continua a lavorare mentre sei via. Gestisce tutto ciò che li circonda: contesto, memoria, attività, trigger, ambiente, file e integrazioni.",
       "bodyLocal": " Tutto gira su questo computer.",
       "ask": "PRIMA DI TUTTO: CHI SEI? (adattiamo la configurazione a te)",
       "technicalTitle": "HO UN PROFILO TECNICO",
@@ -1232,7 +1232,7 @@
     "localEndpoint": "ENDPOINT LOCALE · MODELLO PREDEFINITO (PER MOTORE)",
     "defaultModelPlaceholder": "modello predefinito (provider/modello)",
     "runningOpenModels": "Usi modelli open? Guide passo passo:",
-    "runOnOpenModels": "usa Munder Difflin con modelli open",
+    "runOnOpenModels": "usa Munder Lite con modelli open",
     "setUpMacMini": "configuralo su un Mac Mini",
     "autoModeCaveat": "⚠ In modalità auto questi motori girano con accesso completo a filesystem e shell (senza sandbox), come la modalità bypass di Claude. Disattiva la modalità auto (Generali) perché chiedano prima. La verifica end-to-end con chiamate reali ai modelli attende le tue chiavi o un LLM locale."
   },
@@ -2108,7 +2108,7 @@
   },
   "avatars": {
     "picker": {
-      "cast": "Munder Difflin",
+      "cast": "Munder Lite",
       "yours": "I tuoi avatar",
       "presets": "Preimpostati",
       "showPresets": "Mostra {{count}} preimpostati",

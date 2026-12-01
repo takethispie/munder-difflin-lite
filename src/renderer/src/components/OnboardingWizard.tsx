@@ -718,7 +718,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
                 <ToggleRow
                   icon="info"
                   label={t('onboarding.permissions.shareStats', 'SHARE ANONYMOUS USAGE STATS')}
-                  desc={t('onboarding.permissions.shareStatsDesc', 'A few anonymous events (app opened, agent spawned, feature used) that help improve Munder Difflin. Never prompts, code, file paths or agent output. The full list is in TELEMETRY.md; change it any time in Settings.')}
+                  desc={t('onboarding.permissions.shareStatsDesc', 'A few anonymous events (app opened, agent spawned, feature used) that help improve Munder Lite. Never prompts, code, file paths or agent output. The full list is in TELEMETRY.md; change it any time in Settings.')}
                   on={shareStats}
                   tint="var(--cth-lemon-light)"
                   edge="var(--cth-lemon)"

@@ -52,7 +52,7 @@ import { initialWindowVisibility, nextWindowVisibility, windowHidden, type Windo
 import { acquireFloorAtBoot, openFloorPicker, registerFloorIpc, setFloorSpawner, type FloorGateDeps } from './floorGate';
 import { parseFloorArgs, floorDataDirFor, floorSpawnPlan, floorSpawnEnv, seedFloorConfig } from './floorArgs';
 import { setSharedDataDir, sharedDataDir, isFloorProcess } from './sharedData';
-import { claimFloorNumber, releaseFloorNumber, liveOfficeCount, officeLabel, windowTitle } from './floorNumber';
+import { claimFloorNumber, releaseFloorNumber, liveOfficeCount, officeLabel, windowTitle, APP_DISPLAY_NAME } from './floorNumber';
 import { pidAlive } from './floorLock';
 import { CircuitBreaker, type BreakerInput } from './breaker';
 import { CumulativeSampleGate, type AgentUsageSample, type UsageProvider } from './usage';
@@ -204,6 +204,17 @@ const rendererUrl = devRendererUrl(app.isPackaged, process.env);
 // stray env var can never move real data.
 if (!app.isPackaged && process.env.MD_USER_DATA) {
   app.setPath('userData', process.env.MD_USER_DATA);
+}
+
+// THE NAME PEOPLE SEE (founder, 1 Dec 2026): the macOS menu bar, its About panel
+// and the Dock tooltip all read app.name, which a dev run would otherwise render
+// as the npm package name. Renaming is DISPLAY ONLY: userData is derived from
+// app.name, so it is pinned to the folder it already has first — a renamed data
+// folder would orphan config.json, the roster and every localStorage setting.
+{
+  const dataDirBeforeRename = app.getPath('userData');
+  app.setName(APP_DISPLAY_NAME);
+  app.setPath('userData', dataDirBeforeRename);
 }
 
 // 0.5.3, B23 PART 2: A FLOOR IS A PROCESS. New Floor spawns this same binary

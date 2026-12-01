@@ -443,7 +443,7 @@ export function App() {
         {!OWN_FRAME && (
           <img
             src={brandLogo}
-            alt="Munder Difflin"
+            alt="Munder Lite"
             style={{ height: 20, width: 'auto', display: 'block' }}
           />
         )}

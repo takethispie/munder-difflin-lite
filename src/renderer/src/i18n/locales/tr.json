@@ -377,9 +377,9 @@
           "foot": "Ofis, Slack'e belirli aralıklarla yeni mesaj olup olmadığını sorar. Dizüstü bilgisayar uykudayken gelen bir mesaj bir sonraki denetimde alınır."
         },
         "help": {
-          "polling": "Slack bağlantısı, mesajları denetleyerek\n\n1. api.slack.com/apps › Create New App › From scratch. Adını Munder Difflin koyun ve çalışma alanınızı seçin.\n2. OAuth & Permissions › Bot Token Scopes: channels:history, groups:history, chat:write ve files:read ekleyin. Install to workspace ile yükleyin.\n3. Bot User OAuth Token (xoxb) değerini buradaki Bot token'ı alanına, kanal kimliğini de Kanal alanına kopyalayın.\n4. Botu o kanala davet edin: /invite @MunderDifflin\n5. Bağlantıyı test et'e, ardından Aç'a basın. Event Subscriptions ve Request URL gerekmez.",
-          "socket": "Slack bağlantısı, bağlı kalarak\n\n1. api.slack.com/apps › Create New App › From scratch. Adını Munder Difflin koyun ve çalışma alanınızı seçin.\n2. OAuth & Permissions › Bot Token Scopes: channels:history, groups:history, chat:write ve files:read ekleyin. Install to workspace ile yükleyin ve Bot User OAuth Token (xoxb) değerini buradaki Bot token'ı alanına kopyalayın.\n3. Socket Mode › Enable Socket Mode. Basic Information › App Level Tokens › Generate, kapsam connections:write. Token'ı (xapp) buradaki Uygulama token'ı alanına kopyalayın.\n4. Event Subscriptions › Enable Events › Subscribe to bot events: message.channels ve message.groups ekleyin. Request URL gerekmez. Kaydedin, Slack isterse yeniden yükleyin.\n5. Botu kanala davet edin: /invite @MunderDifflin. Kanal kimliğini Kanal alanına yazın, Bağlantıyı test et'e, ardından Aç'a basın.",
-          "webhook": "Slack bağlantısı, Slack'in ofisi çağırmasıyla\n\n1. api.slack.com/apps › Create New App › From scratch. Adını Munder Difflin koyun ve çalışma alanınızı seçin.\n2. Basic Information › Signing Secret: bunu buradaki İmzalama gizli değeri alanına kopyalayın.\n3. OAuth & Permissions › Bot Token Scopes: chat:write, channels:history ve groups:history ekleyin. Install to workspace ile yükleyin, ardından Bot User OAuth Token (xoxb) değerini buradaki Bot token'ı alanına kopyalayın.\n4. Webhook'u başlatmak ve Request URL'nizi almak için aşağıdaki başlat'a basın.\n5. Event Subscriptions › Enable Events › Request URL: buradaki Request URL'yi yapıştırın ve Slack'in yeşil onay işaretini bekleyin.\n6. Event Subscriptions › Subscribe to bot events: message.channels ve message.groups ekleyin.\n7. Event Subscriptions › Subscribe to events on behalf of users (Slack isterse önce eşleşen kullanıcı token kapsamlarını, channels:history ve groups:history, ekleyin): message.channels ve message.groups ekleyin.\n8. Save Changes'e basın, Slack isterse yeniden yükleyin, ardından botu kanalınıza davet edin: /invite @MunderDifflin\n\nRequest URL her başlatmada değişir; bu yüzden yeniden başlattıktan sonra tekrar yapıştırın."
+          "polling": "Slack bağlantısı, mesajları denetleyerek\n\n1. api.slack.com/apps › Create New App › From scratch. Adını Munder Lite koyun ve çalışma alanınızı seçin.\n2. OAuth & Permissions › Bot Token Scopes: channels:history, groups:history, chat:write ve files:read ekleyin. Install to workspace ile yükleyin.\n3. Bot User OAuth Token (xoxb) değerini buradaki Bot token'ı alanına, kanal kimliğini de Kanal alanına kopyalayın.\n4. Botu o kanala davet edin: /invite @MunderDifflin\n5. Bağlantıyı test et'e, ardından Aç'a basın. Event Subscriptions ve Request URL gerekmez.",
+          "socket": "Slack bağlantısı, bağlı kalarak\n\n1. api.slack.com/apps › Create New App › From scratch. Adını Munder Lite koyun ve çalışma alanınızı seçin.\n2. OAuth & Permissions › Bot Token Scopes: channels:history, groups:history, chat:write ve files:read ekleyin. Install to workspace ile yükleyin ve Bot User OAuth Token (xoxb) değerini buradaki Bot token'ı alanına kopyalayın.\n3. Socket Mode › Enable Socket Mode. Basic Information › App Level Tokens › Generate, kapsam connections:write. Token'ı (xapp) buradaki Uygulama token'ı alanına kopyalayın.\n4. Event Subscriptions › Enable Events › Subscribe to bot events: message.channels ve message.groups ekleyin. Request URL gerekmez. Kaydedin, Slack isterse yeniden yükleyin.\n5. Botu kanala davet edin: /invite @MunderDifflin. Kanal kimliğini Kanal alanına yazın, Bağlantıyı test et'e, ardından Aç'a basın.",
+          "webhook": "Slack bağlantısı, Slack'in ofisi çağırmasıyla\n\n1. api.slack.com/apps › Create New App › From scratch. Adını Munder Lite koyun ve çalışma alanınızı seçin.\n2. Basic Information › Signing Secret: bunu buradaki İmzalama gizli değeri alanına kopyalayın.\n3. OAuth & Permissions › Bot Token Scopes: chat:write, channels:history ve groups:history ekleyin. Install to workspace ile yükleyin, ardından Bot User OAuth Token (xoxb) değerini buradaki Bot token'ı alanına kopyalayın.\n4. Webhook'u başlatmak ve Request URL'nizi almak için aşağıdaki başlat'a basın.\n5. Event Subscriptions › Enable Events › Request URL: buradaki Request URL'yi yapıştırın ve Slack'in yeşil onay işaretini bekleyin.\n6. Event Subscriptions › Subscribe to bot events: message.channels ve message.groups ekleyin.\n7. Event Subscriptions › Subscribe to events on behalf of users (Slack isterse önce eşleşen kullanıcı token kapsamlarını, channels:history ve groups:history, ekleyin): message.channels ve message.groups ekleyin.\n8. Save Changes'e basın, Slack isterse yeniden yükleyin, ardından botu kanalınıza davet edin: /invite @MunderDifflin\n\nRequest URL her başlatmada değişir; bu yüzden yeniden başlattıktan sonra tekrar yapıştırın."
         },
         "socket": {
           "label": "Bağlı kal",
@@ -952,7 +952,7 @@
     },
     "persona": {
       "headline": "SİZİN BİR KLONUNUZ, 7/24 ÇALIŞIYOR",
-      "body": "Munder Difflin, zaten kullandığınız CLI ajanını sizin bir klonunuza dönüştürür: uzun süre çalışan ajanlardan oluşan bir ofisi yöneten ve siz yokken çalışmaya devam eden bir klon. Onların etrafındaki her şeyi yönetir: bağlam, hafıza, görevler, tetikleyiciler, ortam, dosyalar ve entegrasyonlar.",
+      "body": "Munder Lite, zaten kullandığınız CLI ajanını sizin bir klonunuza dönüştürür: uzun süre çalışan ajanlardan oluşan bir ofisi yöneten ve siz yokken çalışmaya devam eden bir klon. Onların etrafındaki her şeyi yönetir: bağlam, hafıza, görevler, tetikleyiciler, ortam, dosyalar ve entegrasyonlar.",
       "bodyLocal": " Her şey bu bilgisayarda çalışır.",
       "ask": "ÖNCE: SİZ KİMSİNİZ? (kurulumu size göre ayarlayacağız)",
       "technicalTitle": "TEKNİK BİRİYİM",
@@ -1232,7 +1232,7 @@
     "localEndpoint": "YEREL UÇ NOKTA · VARSAYILAN MODEL (MOTOR BAŞINA)",
     "defaultModelPlaceholder": "varsayılan model (provider/model)",
     "runningOpenModels": "Açık modeller mi çalıştırıyorsunuz? Adım adım kılavuzlar:",
-    "runOnOpenModels": "Munder Difflin'i açık modellerle çalıştırma",
+    "runOnOpenModels": "Munder Lite'i açık modellerle çalıştırma",
     "setUpMacMini": "Mac Mini'de kurulum",
     "autoModeCaveat": "⚠ Otomatik modda bu motorlar tam dosya sistemi + kabuk erişimiyle çalışır (korumalı alan yok), tıpkı Claude'un atlama modu gibi. Önce sormaları için otomatik modu kapatın (Genel). Gerçek model çağrılarıyla canlı uçtan uca doğrulama, anahtarlarınızı / yerel bir LLM'i bekliyor."
   },
@@ -2108,7 +2108,7 @@
   },
   "avatars": {
     "picker": {
-      "cast": "Munder Difflin",
+      "cast": "Munder Lite",
       "yours": "Avatarlarınız",
       "presets": "Hazır ayarlar",
       "showPresets": "{{count}} hazır ayarı göster",

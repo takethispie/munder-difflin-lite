@@ -802,7 +802,7 @@ export function SettingsModal({ config, onClose, initialSection }: SettingsModal
                               {t('settings.general.telemetry')}
                             </span>
                             <span style={{ fontSize: 12, lineHeight: '16px', color: 'var(--cth-ink-500)' }}>
-                              {t('settings.general.telemetryDesc', 'A few anonymous events (app opened, agent spawned, feature used) that help improve Munder Difflin. Never prompts, code, file paths or agent output. The full list is in TELEMETRY.md.')}
+                              {t('settings.general.telemetryDesc', 'A few anonymous events (app opened, agent spawned, feature used) that help improve Munder Lite. Never prompts, code, file paths or agent output. The full list is in TELEMETRY.md.')}
                             </span>
                           </div>
                           <PixelButton variant={telemetryOn ? 'primary' : 'secondary'} size="sm" onClick={toggleTelemetry}>

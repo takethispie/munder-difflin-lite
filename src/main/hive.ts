@@ -2683,7 +2683,7 @@ export class HiveManager {
     // Item 13: state the build, so anything that differs between a packaged app
     // and a local dev run (umask being the one that bit us) is visible.
     const runtimeLine = rt
-      ? `RUNNING BUILD: Munder Difflin v${rt.version}, ${rt.packaged ? 'packaged app' : 'local dev build'}${rt.appPath ? `, from ${rt.appPath}` : ''}. Say this version when asked which one is running; do not assume behaviour from an older one. A local dev build inherits the launching shell's environment (umask included) and a packaged app does not, so file modes and env can differ. log.jsonl records an app-start event on every launch; that is how you spot a restart or a build switch. What this version changed for you: ${inDir('.claude', 'skills', 'whats-new', 'SKILL.md')}; read it when asked what is new or when something seems unfamiliar.`
+      ? `RUNNING BUILD: Munder Lite v${rt.version}, ${rt.packaged ? 'packaged app' : 'local dev build'}${rt.appPath ? `, from ${rt.appPath}` : ''}. Say this version when asked which one is running; do not assume behaviour from an older one. A local dev build inherits the launching shell's environment (umask included) and a packaged app does not, so file modes and env can differ. log.jsonl records an app-start event on every launch; that is how you spot a restart or a build switch. What this version changed for you: ${inDir('.claude', 'skills', 'whats-new', 'SKILL.md')}; read it when asked what is new or when something seems unfamiliar.`
       : '';
 
     // The orchestrator's brief: numbered, one rule per line.
@@ -4676,7 +4676,7 @@ export class HiveManager {
 // ─── Generated hive docs (written into the hive, readable by every agent) ────
 
 const GENERATED_DOC_NOTICE =
-  '<!-- Generated and managed by Munder Difflin. Local edits are replaced when the app starts. -->';
+  '<!-- Generated and managed by Munder Lite. Local edits are replaced when the app starts. -->';
 
 /** The Claude Code command reference written to <hive>/COMMANDS.md, rendered from
  *  the SAME source as the UI "commands" tab so they never drift. Leads with the

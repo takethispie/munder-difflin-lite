@@ -16,7 +16,14 @@ import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const FLOOR_NUMBERS_FILE = 'floor-numbers.json';
-export const APP_TITLE = 'Munder Difflin';
+export const APP_TITLE = 'Munder Lite';
+
+/** The name the APP calls itself everywhere a person reads it: the macOS menu
+ *  bar and About panel (via app.setName), dialogs, release notes, Slack manifest.
+ *  One constant so a rebrand is a single edit. NOT the data folder, the npm
+ *  package name, the appId or the munderdifflin:// scheme — renaming any of
+ *  those would orphan config, the roster and every existing deep link. */
+export const APP_DISPLAY_NAME = APP_TITLE;
 
 export type FloorNumbers = Record<string, { pid: number; dataDir: string }>;
 

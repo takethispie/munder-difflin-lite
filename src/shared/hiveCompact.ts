@@ -27,7 +27,7 @@ export const HIVE_COMPACT_SCRIPT = `#!/usr/bin/env node
 
 /* Reclaim the space the hive repo took before it learned not to.
  *
- * Usage, with Munder Difflin CLOSED:
+ * Usage, with Munder Lite CLOSED:
  *   node <hive>/bin/hive-compact.cjs            report only, changes nothing
  *   node <hive>/bin/hive-compact.cjs --yes      do it
  *
@@ -217,7 +217,7 @@ function socketAnswers(sock) {
 }
 
 if (!fs.existsSync(path.join(ROOT, '.git'))) die('No git repo at ' + ROOT);
-if (appearsRunning()) die('Munder Difflin is running. Quit it first: this rewrites the hive history.');
+if (appearsRunning()) die('Munder Lite is running. Quit it first: this rewrites the hive history.');
 
 const before = repoBytes();
 console.log('hive: ' + ROOT);

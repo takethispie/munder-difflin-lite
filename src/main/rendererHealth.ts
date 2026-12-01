@@ -7,7 +7,7 @@ import { join } from 'node:path';
  *
  * Observed live on 2026-09-07 (v0.4.6, packaged AppImage, Hyprland/Wayland):
  * the app ran a five-agent hive for ~25 minutes, then the compositor put up
- * "An application Munder Difflin is not responding — Terminate / Wait". At that
+ * "An application Munder Lite is not responding — Terminate / Wait". At that
  * point `/proc` held the browser process, both zygotes, the GPU process and the
  * network service — and NO renderer at all. The window stayed mapped, showing
  * the office background of its last painted frame; the main process was still
@@ -243,7 +243,7 @@ export function installWindowHealth(win: BrowserWindow, opts: WindowHealthOption
       buttons: ['Reload window', 'Leave it'],
       defaultId: 0,
       cancelId: 1,
-      message: 'The Munder Difflin window keeps crashing.',
+      message: 'The Munder Lite window keeps crashing.',
       detail:
         `The interface crashed ${BUDGET_LIMIT} times in a row (${reason}). Your agents are ` +
         'still running — this window is the only thing affected.\n\n' +
@@ -266,7 +266,7 @@ export function installWindowHealth(win: BrowserWindow, opts: WindowHealthOption
         buttons: ['Reload window', 'Keep waiting'],
         defaultId: 1,
         cancelId: 1,
-        message: 'The Munder Difflin window has stopped responding.',
+        message: 'The Munder Lite window has stopped responding.',
         detail:
           'Your agents keep running either way — reloading only rebuilds the ' +
           'interface. Closing the window from the desktop instead would stop ' +

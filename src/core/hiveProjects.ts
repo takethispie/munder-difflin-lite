@@ -56,7 +56,7 @@ export function projectFolderName(name: string): string {
   return s || 'project';
 }
 
-const PROJECT_GIT_ARGS = ['-c', 'commit.gpgsign=false', '-c', 'user.name=Munder Difflin', '-c', 'user.email=hive@local'];
+const PROJECT_GIT_ARGS = ['-c', 'commit.gpgsign=false', '-c', 'user.name=Munder Lite', '-c', 'user.email=hive@local'];
 const has = (p: string): boolean => { try { lstatSync(p); return true; } catch { return false; } };
 
 /** The project a folder under projects belongs to: `<root>/projects/<its first part>`. */
@@ -71,7 +71,7 @@ function projectTopOf(root: string, folder: string): string {
 function ownRepo(top: string): boolean {
   if (has(path.join(top, '.git'))) return true;
   // git is started from core/gitSafe.ts only.
-  return gitInitSync(top, PROJECT_GIT_ARGS, 'Project folder made by Munder Difflin');
+  return gitInitSync(top, PROJECT_GIT_ARGS, 'Project folder made by Munder Lite');
 }
 
 /** Make `folder` (under `<root>/projects`; it may be there already) and return it. When the hive is a git

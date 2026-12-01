@@ -159,9 +159,9 @@ main().catch((e) => fail(e && e.message ? e.message : String(e)));
 export const MD_LIMITS_SCRIPT = brokerReadScript({
   name: 'md-limits',
   route: '/limits',
-  about: "each engine's usage limits, as Munder Difflin last saw them.",
+  about: "each engine's usage limits, as Munder Lite last saw them.",
   table: 'a table: used percent of each window an engine reports, reset time, how old the reading is',
-  help: String.raw`Each engine\'s usage limits, the windows it reports, as Munder Difflin last saw them.`,
+  help: String.raw`Each engine\'s usage limits, the windows it reports, as Munder Lite last saw them.`,
   tooOld: 'this app or office does not report usage limits yet (it needs 0.5.9 or later).'
 });
 

@@ -48,8 +48,8 @@ export interface SlackManifest {
 export function slackAppManifest(): SlackManifest {
   return {
     display_information: {
-      name: 'Munder Difflin',
-      description: 'Your Munder Difflin office in Slack. Mention it in a channel or message it directly.'
+      name: 'Munder Lite',
+      description: 'Your Munder Lite office in Slack. Mention it in a channel or message it directly.'
     },
     features: {
       app_home: { home_tab_enabled: false, messages_tab_enabled: true, messages_tab_read_only_enabled: false },

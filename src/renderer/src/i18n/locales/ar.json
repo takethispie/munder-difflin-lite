@@ -377,9 +377,9 @@
           "foot": "يسأل المكتب سلاك عن الرسائل الجديدة وفق مؤقّت. أي رسالة تصل والحاسوب نائم تُلتقط في الفحص التالي."
         },
         "help": {
-          "polling": "ربط Slack، بالتحقق من الرسائل\n\n1. api.slack.com/apps › Create New App › From scratch. سمّه Munder Difflin واختر مساحة عملك.\n2. OAuth & Permissions › Bot Token Scopes: أضف channels:history و groups:history و chat:write و files:read. ثبّته في مساحة العمل.\n3. انسخ Bot User OAuth Token (xoxb) إلى حقل رمز البوت هنا، ومعرّف القناة إلى حقل القناة.\n4. ادعُ البوت إلى تلك القناة: /invite @MunderDifflin\n5. اضغط اختبار الاتصال ثم تشغيل. لا حاجة إلى Event Subscriptions ولا إلى Request URL.",
-          "socket": "ربط Slack، بالبقاء متصلاً\n\n1. api.slack.com/apps › Create New App › From scratch. سمّه Munder Difflin واختر مساحة عملك.\n2. OAuth & Permissions › Bot Token Scopes: أضف channels:history و groups:history و chat:write و files:read. ثبّته في مساحة العمل وانسخ Bot User OAuth Token (xoxb) إلى رمز البوت هنا.\n3. Socket Mode › Enable Socket Mode. ثم Basic Information › App Level Tokens › Generate بالصلاحية connections:write. انسخ الرمز (xapp) إلى رمز التطبيق هنا.\n4. Event Subscriptions › Enable Events › Subscribe to bot events: أضف message.channels و message.groups. لا حاجة إلى Request URL. احفظ، وأعد التثبيت إن طلب Slack ذلك.\n5. ادعُ البوت إلى القناة: /invite @MunderDifflin، ضع معرّف القناة في حقل القناة، اضغط اختبار الاتصال ثم تشغيل.",
-          "webhook": "ربط Slack، بترك Slack يتصل بالمكتب\n\n1. api.slack.com/apps › Create New App › From scratch. سمّه Munder Difflin واختر مساحة عملك.\n2. Basic Information › Signing Secret: انسخه إلى حقل سر التوقيع هنا.\n3. OAuth & Permissions › Bot Token Scopes: أضف chat:write و channels:history و groups:history. ثبّته في مساحة العمل، ثم انسخ Bot User OAuth Token (xoxb) إلى حقل رمز البوت هنا.\n4. اضغط بدء أدناه لتشغيل الـ webhook والحصول على Request URL.\n5. Event Subscriptions › Enable Events › Request URL: الصق Request URL من هنا وانتظر العلامة الخضراء من Slack.\n6. Event Subscriptions › Subscribe to bot events: أضف message.channels و message.groups.\n7. Event Subscriptions › Subscribe to events on behalf of users (أضف أولاً صلاحيتي رمز المستخدم channels:history و groups:history إن طلب Slack ذلك): أضف message.channels و message.groups.\n8. احفظ التغييرات، وأعد التثبيت إن طلب Slack، ثم ادعُ البوت إلى قناتك: /invite @MunderDifflin\n\nيتغير Request URL مع كل بدء، فالصقه من جديد بعد كل إعادة تشغيل."
+          "polling": "ربط Slack، بالتحقق من الرسائل\n\n1. api.slack.com/apps › Create New App › From scratch. سمّه Munder Lite واختر مساحة عملك.\n2. OAuth & Permissions › Bot Token Scopes: أضف channels:history و groups:history و chat:write و files:read. ثبّته في مساحة العمل.\n3. انسخ Bot User OAuth Token (xoxb) إلى حقل رمز البوت هنا، ومعرّف القناة إلى حقل القناة.\n4. ادعُ البوت إلى تلك القناة: /invite @MunderDifflin\n5. اضغط اختبار الاتصال ثم تشغيل. لا حاجة إلى Event Subscriptions ولا إلى Request URL.",
+          "socket": "ربط Slack، بالبقاء متصلاً\n\n1. api.slack.com/apps › Create New App › From scratch. سمّه Munder Lite واختر مساحة عملك.\n2. OAuth & Permissions › Bot Token Scopes: أضف channels:history و groups:history و chat:write و files:read. ثبّته في مساحة العمل وانسخ Bot User OAuth Token (xoxb) إلى رمز البوت هنا.\n3. Socket Mode › Enable Socket Mode. ثم Basic Information › App Level Tokens › Generate بالصلاحية connections:write. انسخ الرمز (xapp) إلى رمز التطبيق هنا.\n4. Event Subscriptions › Enable Events › Subscribe to bot events: أضف message.channels و message.groups. لا حاجة إلى Request URL. احفظ، وأعد التثبيت إن طلب Slack ذلك.\n5. ادعُ البوت إلى القناة: /invite @MunderDifflin، ضع معرّف القناة في حقل القناة، اضغط اختبار الاتصال ثم تشغيل.",
+          "webhook": "ربط Slack، بترك Slack يتصل بالمكتب\n\n1. api.slack.com/apps › Create New App › From scratch. سمّه Munder Lite واختر مساحة عملك.\n2. Basic Information › Signing Secret: انسخه إلى حقل سر التوقيع هنا.\n3. OAuth & Permissions › Bot Token Scopes: أضف chat:write و channels:history و groups:history. ثبّته في مساحة العمل، ثم انسخ Bot User OAuth Token (xoxb) إلى حقل رمز البوت هنا.\n4. اضغط بدء أدناه لتشغيل الـ webhook والحصول على Request URL.\n5. Event Subscriptions › Enable Events › Request URL: الصق Request URL من هنا وانتظر العلامة الخضراء من Slack.\n6. Event Subscriptions › Subscribe to bot events: أضف message.channels و message.groups.\n7. Event Subscriptions › Subscribe to events on behalf of users (أضف أولاً صلاحيتي رمز المستخدم channels:history و groups:history إن طلب Slack ذلك): أضف message.channels و message.groups.\n8. احفظ التغييرات، وأعد التثبيت إن طلب Slack، ثم ادعُ البوت إلى قناتك: /invite @MunderDifflin\n\nيتغير Request URL مع كل بدء، فالصقه من جديد بعد كل إعادة تشغيل."
         },
         "socket": {
           "label": "البقاء متصلاً",
@@ -952,7 +952,7 @@
     },
     "persona": {
       "headline": "نسخة منك، تعمل على مدار الساعة",
-      "body": "يحوّل Munder Difflin وكيل الـCLI الذي تستخدمه أصلًا إلى نسخة منك — نسخة تُدير مكتبًا من الوكلاء طويلي العمل وتواصل العمل وأنت غائب. وهو يتولّى كل ما حولهم: السياق والذاكرة والمهام والمشغّلات والبيئة والملفات والتكاملات.",
+      "body": "يحوّل Munder Lite وكيل الـCLI الذي تستخدمه أصلًا إلى نسخة منك — نسخة تُدير مكتبًا من الوكلاء طويلي العمل وتواصل العمل وأنت غائب. وهو يتولّى كل ما حولهم: السياق والذاكرة والمهام والمشغّلات والبيئة والملفات والتكاملات.",
       "bodyLocal": " كل شيء يعمل على هذا الجهاز.",
       "ask": "أولًا — من أنت؟ (سنُفصّل الإعداد على مقاسك)",
       "technicalTitle": "أنا تقني",
@@ -1232,7 +1232,7 @@
     "localEndpoint": "نقطة نهاية محلية · النموذج الافتراضي (لكل محرّك)",
     "defaultModelPlaceholder": "النموذج الافتراضي (مزوّد/نموذج)",
     "runningOpenModels": "تشغّل نماذج مفتوحة؟ أدلّة خطوة بخطوة:",
-    "runOnOpenModels": "شغّل Munder Difflin على نماذج مفتوحة",
+    "runOnOpenModels": "شغّل Munder Lite على نماذج مفتوحة",
     "setUpMacMini": "أعِدّه على جهاز Mac Mini",
     "autoModeCaveat": "⚠ في الوضع التلقائي تعمل هذه المحرّكات بصلاحية كاملة على نظام الملفات والصدفة (بلا صندوق رملي) — مثل وضع التجاوز لدى Claude. أوقف الوضع التلقائي (عام) لتجعلها تسأل أولًا. التحقّق الحيّ الكامل باستدعاءات نماذج حقيقية ينتظر مفاتيحك أو نموذجًا محليًا."
   },
@@ -2108,7 +2108,7 @@
   },
   "avatars": {
     "picker": {
-      "cast": "Munder Difflin",
+      "cast": "Munder Lite",
       "yours": "صورك الرمزية",
       "presets": "إعدادات جاهزة",
       "showPresets": "إظهار {{count}} إعدادًا جاهزًا",

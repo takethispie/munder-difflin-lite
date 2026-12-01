@@ -75,7 +75,7 @@ export function acquireFloorAtBoot(deps: FloorGateDeps): boolean {
   const choice = dialog.showMessageBoxSync({
     type: 'warning',
     title: 'This hive is open in another floor',
-    message: `The folder ${deps.currentHome() ?? root} is already open in another floor of Munder Difflin (${describeFloorLock(r.lock)}).`,
+    message: `The folder ${deps.currentHome() ?? root} is already open in another floor of Munder Lite (${describeFloorLock(r.lock)}).`,
     detail: 'A hive can be open in one floor at a time, or the two floors would take each other\'s agents. Close that floor and start again, or choose a different folder for this one.',
     buttons: ['Choose another folder…', 'Quit'],
     defaultId: 0,

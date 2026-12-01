@@ -377,9 +377,9 @@
           "foot": "オフィスが一定間隔で Slack に新しいメッセージを確認します。ノートパソコンのスリープ中に届いたメッセージは、次の確認で取り込まれます。"
         },
         "help": {
-          "polling": "Slack を接続（メッセージを確認する方法）\n\n1. api.slack.com/apps › Create New App › From scratch。名前を Munder Difflin にして、ワークスペースを選びます。\n2. OAuth & Permissions › Bot Token Scopes：channels:history、groups:history、chat:write、files:read を追加し、ワークスペースにインストールします。\n3. Bot User OAuth Token（xoxb）をここの「ボットトークン」欄に、チャンネル ID を「チャンネル」欄にコピーします。\n4. ボットをそのチャンネルに招待します：/invite @MunderDifflin\n5. 「接続をテスト」を押してから「オンにする」を押します。Event Subscriptions も Request URL も不要です。",
-          "socket": "Slack を接続（接続を維持する方法）\n\n1. api.slack.com/apps › Create New App › From scratch。名前を Munder Difflin にして、ワークスペースを選びます。\n2. OAuth & Permissions › Bot Token Scopes：channels:history、groups:history、chat:write、files:read を追加します。ワークスペースにインストールし、Bot User OAuth Token（xoxb）をここの「ボットトークン」にコピーします。\n3. Socket Mode › Enable Socket Mode。Basic Information › App Level Tokens › Generate で、スコープ connections:write を指定します。トークン（xapp）をここの「アプリトークン」にコピーします。\n4. Event Subscriptions › Enable Events › Subscribe to bot events：message.channels と message.groups を追加します。Request URL は不要です。保存し、Slack に求められたら再インストールします。\n5. ボットをチャンネルに招待し（/invite @MunderDifflin）、チャンネル ID を「チャンネル」に入力して、「接続をテスト」を押してから「オンにする」を押します。",
-          "webhook": "Slack を接続（Slack からオフィスを呼び出す方法）\n\n1. api.slack.com/apps › Create New App › From scratch。名前を Munder Difflin にして、ワークスペースを選びます。\n2. Basic Information › Signing Secret：ここの「署名シークレット」欄にコピーします。\n3. OAuth & Permissions › Bot Token Scopes：chat:write、channels:history、groups:history を追加します。ワークスペースにインストールし、Bot User OAuth Token（xoxb）をここの「ボットトークン」欄にコピーします。\n4. 下の「開始」を押して Webhook を起動し、Request URL を取得します。\n5. Event Subscriptions › Enable Events › Request URL：ここの Request URL を貼り付け、Slack の緑のチェックが付くまで待ちます。\n6. Event Subscriptions › Subscribe to bot events：message.channels と message.groups を追加します。\n7. Event Subscriptions › Subscribe to events on behalf of users（Slack に求められたら、先に対応するユーザートークンのスコープ channels:history と groups:history を追加します）：message.channels と message.groups を追加します。\n8. Save Changes を押し、Slack に求められたら再インストールして、ボットをチャンネルに招待します：/invite @MunderDifflin\n\nRequest URL は開始するたびに変わるので、再起動後にもう一度貼り付けてください。"
+          "polling": "Slack を接続（メッセージを確認する方法）\n\n1. api.slack.com/apps › Create New App › From scratch。名前を Munder Lite にして、ワークスペースを選びます。\n2. OAuth & Permissions › Bot Token Scopes：channels:history、groups:history、chat:write、files:read を追加し、ワークスペースにインストールします。\n3. Bot User OAuth Token（xoxb）をここの「ボットトークン」欄に、チャンネル ID を「チャンネル」欄にコピーします。\n4. ボットをそのチャンネルに招待します：/invite @MunderDifflin\n5. 「接続をテスト」を押してから「オンにする」を押します。Event Subscriptions も Request URL も不要です。",
+          "socket": "Slack を接続（接続を維持する方法）\n\n1. api.slack.com/apps › Create New App › From scratch。名前を Munder Lite にして、ワークスペースを選びます。\n2. OAuth & Permissions › Bot Token Scopes：channels:history、groups:history、chat:write、files:read を追加します。ワークスペースにインストールし、Bot User OAuth Token（xoxb）をここの「ボットトークン」にコピーします。\n3. Socket Mode › Enable Socket Mode。Basic Information › App Level Tokens › Generate で、スコープ connections:write を指定します。トークン（xapp）をここの「アプリトークン」にコピーします。\n4. Event Subscriptions › Enable Events › Subscribe to bot events：message.channels と message.groups を追加します。Request URL は不要です。保存し、Slack に求められたら再インストールします。\n5. ボットをチャンネルに招待し（/invite @MunderDifflin）、チャンネル ID を「チャンネル」に入力して、「接続をテスト」を押してから「オンにする」を押します。",
+          "webhook": "Slack を接続（Slack からオフィスを呼び出す方法）\n\n1. api.slack.com/apps › Create New App › From scratch。名前を Munder Lite にして、ワークスペースを選びます。\n2. Basic Information › Signing Secret：ここの「署名シークレット」欄にコピーします。\n3. OAuth & Permissions › Bot Token Scopes：chat:write、channels:history、groups:history を追加します。ワークスペースにインストールし、Bot User OAuth Token（xoxb）をここの「ボットトークン」欄にコピーします。\n4. 下の「開始」を押して Webhook を起動し、Request URL を取得します。\n5. Event Subscriptions › Enable Events › Request URL：ここの Request URL を貼り付け、Slack の緑のチェックが付くまで待ちます。\n6. Event Subscriptions › Subscribe to bot events：message.channels と message.groups を追加します。\n7. Event Subscriptions › Subscribe to events on behalf of users（Slack に求められたら、先に対応するユーザートークンのスコープ channels:history と groups:history を追加します）：message.channels と message.groups を追加します。\n8. Save Changes を押し、Slack に求められたら再インストールして、ボットをチャンネルに招待します：/invite @MunderDifflin\n\nRequest URL は開始するたびに変わるので、再起動後にもう一度貼り付けてください。"
         },
         "socket": {
           "label": "接続を維持",
@@ -939,7 +939,7 @@
     "homeHoldsWorkspace": "{{path}} にはすでにワークスペースがあります。そのまま開くか、別のフォルダーを選んでください。",
     "homeIsFile": "{{path}} はフォルダーではなくファイルです。別のフォルダーを選んでください。",
     "titles": {
-      "persona": "Munder Difflin へようこそ",
+      "persona": "Munder Lite へようこそ",
       "welcome": "オフィスのご紹介",
       "home": "ステップ 1/4 · ハーネスのホーム",
       "homePlain": "ステップ 1/4 · アプリのホーム",
@@ -952,7 +952,7 @@
     },
     "persona": {
       "headline": "24時間休まず働く、あなたのクローン",
-      "body": "Munder Difflin は、いつも使っている CLI エージェントをあなたのクローンに変えます。クローンは長時間動くエージェントたちのオフィスを運営し、あなたが離れている間も働き続けます。コンテキスト、メモリ、タスク、トリガー、環境、ファイル、連携など、エージェントを取り巻くすべてを管理します。",
+      "body": "Munder Lite は、いつも使っている CLI エージェントをあなたのクローンに変えます。クローンは長時間動くエージェントたちのオフィスを運営し、あなたが離れている間も働き続けます。コンテキスト、メモリ、タスク、トリガー、環境、ファイル、連携など、エージェントを取り巻くすべてを管理します。",
       "bodyLocal": "すべてこのマシン上で動作します。",
       "ask": "まずは、あなたについて教えてください（それに合わせてセットアップします）",
       "technicalTitle": "技術者です",
@@ -1232,7 +1232,7 @@
     "localEndpoint": "ローカルエンドポイント · 既定モデル（エンジンごと）",
     "defaultModelPlaceholder": "既定モデル（provider/model）",
     "runningOpenModels": "オープンモデルを使いますか？手順ガイド：",
-    "runOnOpenModels": "オープンモデルで Munder Difflin を動かす",
+    "runOnOpenModels": "オープンモデルで Munder Lite を動かす",
     "setUpMacMini": "Mac Mini でセットアップする",
     "autoModeCaveat": "⚠ 自動モードでは、これらのエンジンはファイルシステムとシェルへのフルアクセス（サンドボックスなし）で動作します。Claude のバイパスモードと同じです。先に確認させるには、「一般」で自動モードをオフにしてください。実際のモデル呼び出しによるエンドツーエンドの動作確認は、キーかローカル LLM が用意されるまで未実施です。"
   },
@@ -2108,7 +2108,7 @@
   },
   "avatars": {
     "picker": {
-      "cast": "Munder Difflin",
+      "cast": "Munder Lite",
       "yours": "あなたのアバター",
       "presets": "プリセット",
       "showPresets": "プリセット{{count}}件を表示",

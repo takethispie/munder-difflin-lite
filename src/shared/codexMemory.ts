@@ -81,7 +81,7 @@ export function codexMemoryMarkdown(
   const head = [
     `# Codex memories of ${agentId}`,
     '',
-    `Copied by Munder Difflin from this agent's Codex built in memory (the raw_memory of each session in .codex/${CODEX_MEMORY_DB}).`,
+    `Copied by Munder Lite from this agent's Codex built in memory (the raw_memory of each session in .codex/${CODEX_MEMORY_DB}).`,
     'Written again on every mine pass, so an edit here is lost. Turned on per agent in Settings, Memory and Knowledge.',
     '',
   ].join('\n');

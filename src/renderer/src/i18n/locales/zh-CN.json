@@ -377,9 +377,9 @@
           "foot": "办公室按定时向 Slack 询问新消息。电脑休眠期间到达的消息会在下一次检查时收到。"
         },
         "help": {
-          "polling": "连接 Slack，定时检查消息\n\n1. api.slack.com/apps › Create New App › From scratch。命名为 Munder Difflin 并选择你的工作区。\n2. OAuth & Permissions › Bot Token Scopes：添加 channels:history、groups:history、chat:write 和 files:read。安装到工作区。\n3. 把 Bot User OAuth Token（xoxb）填入这里的机器人令牌，把频道 id 填入频道。\n4. 把机器人邀请进该频道：/invite @MunderDifflin\n5. 点击测试连接，然后点击开启。不需要 Event Subscriptions，也不需要 Request URL。",
-          "socket": "连接 Slack，保持连接\n\n1. api.slack.com/apps › Create New App › From scratch。命名为 Munder Difflin 并选择你的工作区。\n2. OAuth & Permissions › Bot Token Scopes：添加 channels:history、groups:history、chat:write 和 files:read。安装到工作区，把 Bot User OAuth Token（xoxb）填入这里的机器人令牌。\n3. Socket Mode › Enable Socket Mode。Basic Information › App Level Tokens › Generate，权限 connections:write。把令牌（xapp）填入这里的应用令牌。\n4. Event Subscriptions › Enable Events › Subscribe to bot events：添加 message.channels 和 message.groups。不需要 Request URL。保存，若 Slack 要求则重新安装。\n5. 把机器人邀请进频道：/invite @MunderDifflin，把频道 id 填入频道，点击测试连接，然后点击开启。",
-          "webhook": "连接 Slack，让 Slack 调用办公室\n\n1. api.slack.com/apps › Create New App › From scratch。命名为 Munder Difflin 并选择你的工作区。\n2. Basic Information › Signing Secret：复制到这里的签名密钥。\n3. OAuth & Permissions › Bot Token Scopes：添加 chat:write、channels:history 和 groups:history。安装到工作区，然后把 Bot User OAuth Token（xoxb）填入这里的机器人令牌。\n4. 点击下面的启动，启动 webhook 并获得 Request URL。\n5. Event Subscriptions › Enable Events › Request URL：粘贴这里的 Request URL，等待 Slack 显示绿色对勾。\n6. Event Subscriptions › Subscribe to bot events：添加 message.channels 和 message.groups。\n7. Event Subscriptions › Subscribe to events on behalf of users（若 Slack 要求，先添加对应的用户令牌权限 channels:history 和 groups:history）：添加 message.channels 和 message.groups。\n8. 保存更改，若 Slack 提示则重新安装，然后把机器人邀请进你的频道：/invite @MunderDifflin\n\nRequest URL 每次启动都会变化，重启后需要重新粘贴。"
+          "polling": "连接 Slack，定时检查消息\n\n1. api.slack.com/apps › Create New App › From scratch。命名为 Munder Lite 并选择你的工作区。\n2. OAuth & Permissions › Bot Token Scopes：添加 channels:history、groups:history、chat:write 和 files:read。安装到工作区。\n3. 把 Bot User OAuth Token（xoxb）填入这里的机器人令牌，把频道 id 填入频道。\n4. 把机器人邀请进该频道：/invite @MunderDifflin\n5. 点击测试连接，然后点击开启。不需要 Event Subscriptions，也不需要 Request URL。",
+          "socket": "连接 Slack，保持连接\n\n1. api.slack.com/apps › Create New App › From scratch。命名为 Munder Lite 并选择你的工作区。\n2. OAuth & Permissions › Bot Token Scopes：添加 channels:history、groups:history、chat:write 和 files:read。安装到工作区，把 Bot User OAuth Token（xoxb）填入这里的机器人令牌。\n3. Socket Mode › Enable Socket Mode。Basic Information › App Level Tokens › Generate，权限 connections:write。把令牌（xapp）填入这里的应用令牌。\n4. Event Subscriptions › Enable Events › Subscribe to bot events：添加 message.channels 和 message.groups。不需要 Request URL。保存，若 Slack 要求则重新安装。\n5. 把机器人邀请进频道：/invite @MunderDifflin，把频道 id 填入频道，点击测试连接，然后点击开启。",
+          "webhook": "连接 Slack，让 Slack 调用办公室\n\n1. api.slack.com/apps › Create New App › From scratch。命名为 Munder Lite 并选择你的工作区。\n2. Basic Information › Signing Secret：复制到这里的签名密钥。\n3. OAuth & Permissions › Bot Token Scopes：添加 chat:write、channels:history 和 groups:history。安装到工作区，然后把 Bot User OAuth Token（xoxb）填入这里的机器人令牌。\n4. 点击下面的启动，启动 webhook 并获得 Request URL。\n5. Event Subscriptions › Enable Events › Request URL：粘贴这里的 Request URL，等待 Slack 显示绿色对勾。\n6. Event Subscriptions › Subscribe to bot events：添加 message.channels 和 message.groups。\n7. Event Subscriptions › Subscribe to events on behalf of users（若 Slack 要求，先添加对应的用户令牌权限 channels:history 和 groups:history）：添加 message.channels 和 message.groups。\n8. 保存更改，若 Slack 提示则重新安装，然后把机器人邀请进你的频道：/invite @MunderDifflin\n\nRequest URL 每次启动都会变化，重启后需要重新粘贴。"
         },
         "socket": {
           "label": "保持连接",
@@ -952,7 +952,7 @@
     },
     "persona": {
       "headline": "一个 24/7 工作的你",
-      "body": "Munder Difflin 把你在用的 CLI 智能体变成你的克隆——一个经营着一屋子长期运行智能体、在你离开时持续工作的存在。它管理着围绕它们的一切：上下文、记忆、任务、触发器、环境、文件和集成。",
+      "body": "Munder Lite 把你在用的 CLI 智能体变成你的克隆——一个经营着一屋子长期运行智能体、在你离开时持续工作的存在。它管理着围绕它们的一切：上下文、记忆、任务、触发器、环境、文件和集成。",
       "bodyLocal": " 一切都在本机运行。",
       "ask": "首先——你是谁？（我们会据此定制设置）",
       "technicalTitle": "我是技术人员",
@@ -1232,7 +1232,7 @@
     "localEndpoint": "本地端点 · 默认模型（按引擎）",
     "defaultModelPlaceholder": "默认模型（提供商/模型）",
     "runningOpenModels": "要跑开源模型？分步指南：",
-    "runOnOpenModels": "在开源模型上运行 Munder Difflin",
+    "runOnOpenModels": "在开源模型上运行 Munder Lite",
     "setUpMacMini": "在 Mac Mini 上配置",
     "autoModeCaveat": "⚠ 在自动模式下，这些引擎以完整的文件系统 + shell 访问权限运行（无沙箱）——就像 Claude 的绕过模式。把自动模式关掉（通用页）即可让它们先询问。与真实模型调用的端到端实测仍在等待你的密钥 / 本地 LLM。"
   },
@@ -2108,7 +2108,7 @@
   },
   "avatars": {
     "picker": {
-      "cast": "Munder Difflin",
+      "cast": "Munder Lite",
       "yours": "你的头像",
       "presets": "预设",
       "showPresets": "显示 {{count}} 个预设",
