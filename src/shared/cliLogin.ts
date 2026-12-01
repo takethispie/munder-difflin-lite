@@ -337,4 +337,4 @@ export function sameLoginPrompt(a: LoginPrompt | null, b: LoginPrompt | null): b
 
 /** The model backends whose key the app can store for a CLI (the BYOK env
  *  map in main): what the api-key modal offers. */
-export const LOGIN_KEY_BACKENDS = ['anthropic', 'openai', 'google', 'openrouter', 'groq'] as const;
+export const LOGIN_KEY_BACKENDS = ['anthropic', 'openai', 'google', 'openrouter', 'groq', 'deepseek'] as const;

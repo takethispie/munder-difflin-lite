@@ -87,6 +87,7 @@
     ],
     "pi": [
       { "label": "default", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "openrouter/deepseek/deepseek-v4.1-flash-1017", "label": "DeepSeek V4.1 Flash 10-17 (OpenRouter)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "anthropic/claude-sonnet-4-5", "label": "Claude Sonnet 4.5 (Anthropic)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "anthropic/claude-opus-4-1", "label": "Claude Opus (Anthropic)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "openai/gpt-5", "label": "GPT-5 (OpenAI)", "minAppVersion": null, "maxAppVersion": null },

@@ -84,6 +84,7 @@ const SHIPPED = {
   ],
   pi: [
     [undefined, "default"],
+    ["openrouter/deepseek/deepseek-v4.1-flash-1017", "DeepSeek V4.1 Flash 10-17 (OpenRouter)"],
     ["anthropic/claude-sonnet-4-5", "Claude Sonnet 4.5 (Anthropic)"],
     ["anthropic/claude-opus-4-1", "Claude Opus (Anthropic)"],
     ["openai/gpt-5", "GPT-5 (OpenAI)"],

@@ -1381,7 +1381,9 @@ const BACKEND_KEY_ENV: Record<string, string> = {
   openai: 'OPENAI_API_KEY',
   google: 'GEMINI_API_KEY',
   openrouter: 'OPENROUTER_API_KEY',
-  groq: 'GROQ_API_KEY'
+  groq: 'GROQ_API_KEY',
+  // pi's own `deepseek/` prefix (the preset's orchestrator default rides it).
+  deepseek: 'DEEPSEEK_API_KEY'
 };
 const providerKeyRef = (backend: string): string => `apikey:${backend}`;
 
@@ -5179,7 +5181,7 @@ ipcMain.handle('customSecret:set', (_evt, payload: unknown) => {
   return saved;
 });
 // The key check (preview 15): keys that wait for the person's yes, and Done. Values never leave main.
-const PROVIDER_NAMES: Record<string, string> = { anthropic: 'Anthropic', openai: 'OpenAI', google: 'Google', openrouter: 'OpenRouter', groq: 'Groq' };
+const PROVIDER_NAMES: Record<string, string> = { anthropic: 'Anthropic', openai: 'OpenAI', google: 'Google', openrouter: 'OpenRouter', groq: 'Groq', deepseek: 'DeepSeek' };
 const keyCheck = keyCheckHandlers({
   held: integrations.heldSecrets,
   lastMove: integrations.lastSecretMove,

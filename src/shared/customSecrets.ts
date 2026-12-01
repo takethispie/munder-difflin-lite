@@ -26,7 +26,8 @@ export const RESERVED_SECRET_NAMES: ReadonlySet<string> = new Set([
   // the harness
   'AGENT_ID', 'AGENT_NAME', 'AGENT_DIR', 'HIVE_ROOT', 'MD_BROKER_URL', 'MEMPALACE_PALACE_PATH', 'HIVE_AUTO_APPROVE',
   // the provider keys (their own rows, BACKEND_KEY_ENV in main)
-  'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'GEMINI_API_KEY', 'GOOGLE_GENERATIVE_AI_API_KEY', 'OPENROUTER_API_KEY', 'GROQ_API_KEY'
+  'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'GEMINI_API_KEY', 'GOOGLE_GENERATIVE_AI_API_KEY', 'OPENROUTER_API_KEY', 'GROQ_API_KEY',
+  'DEEPSEEK_API_KEY'
 ]);
 
 export type SecretNameProblem = 'empty' | 'shape' | 'long' | 'reserved';

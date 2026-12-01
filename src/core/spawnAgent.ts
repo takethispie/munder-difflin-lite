@@ -724,7 +724,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const modelSlug = modelIdx >= 0 ? (opts.args?.[modelIdx + 1] ?? '') : '';
       const prefix = modelSlug.includes('/') ? modelSlug.split('/')[0].toLowerCase() : '';
       const PREFIX_BACKEND: Record<string, string> = {
-        anthropic: 'anthropic', openai: 'openai', google: 'google', gemini: 'google', groq: 'groq', openrouter: 'openrouter'
+        anthropic: 'anthropic', openai: 'openai', google: 'google', gemini: 'google', groq: 'groq', openrouter: 'openrouter',
+        deepseek: 'deepseek'
       };
       const scoped = PREFIX_BACKEND[prefix];
       const backends = scoped ? [scoped] : Object.keys(BACKEND_KEY_ENV);

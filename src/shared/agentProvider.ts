@@ -536,7 +536,20 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     // `bridge` is set (NOT the legacy hookBridge) — bridgeOf returns preset.bridge
     // first, so a hookBridge:'pi' would be dead weight + force a second union widening.
     bridge: { kind: 'hooks', shim: 'pi' },
-    recommendedOrchestratorModel: 'anthropic/claude-sonnet-4-5',
+    // The GOD model this provider defaults to when it powers the orchestrator
+    // (founder, 1 Dec 2026): DeepSeek V4.1 Flash through OpenRouter — a cheap
+    // long-context coder for the router role. The `openrouter/` prefix is load
+    // bearing, not decoration: pi resolves `--model` as `<provider>/<model>`, and
+    // the bare `deepseek/deepseek-v4.1-flash-1017` form dies at boot with "Model
+    // … is ambiguous across providers: openrouter/…, vercel-ai-gateway/…, no
+    // matching provider is authenticated" unless a DeepSeek key is set. Through
+    // openrouter it needs only OPENROUTER_API_KEY, which spawnAgent injects from
+    // the model's prefix (PREFIX_BACKEND, least-privilege).
+    // Overridable two ways, as every preset is: config.godModel wins over this,
+    // and the picker's dropdown writes either. Must stay an id in the `pi` list
+    // of modelCatalog.json (model-catalog.test.cjs pins that list) or the picker
+    // shows a value the spawn would pass as a `--model` the CLI cannot resolve.
+    recommendedOrchestratorModel: 'openrouter/deepseek/deepseek-v4.1-flash-1017',
     // god-eligible. Live runtime (whether the extension auto-continues from agent_end,
     // or we lean on the renderer idle nudge) is UNVERIFIED pending keys. Renderer nudge
     // is the guaranteed drain fallback either way.
