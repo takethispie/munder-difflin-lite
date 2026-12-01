@@ -285,3 +285,57 @@ test('generated Pi bridge preserves tool identity and breaker semantics', async 
     assert.match(second.state.reason, /8× identical tool call \(bash\)/);
   });
 });
+
+// The prompt's own proof: pi posted Stop and nothing else, so a typed line could
+// never be proven (see the note in main/hive.ts PI_EXTENSION). This is the event
+// that fixes it, and the two things it must never do: prove a send nobody made
+// (an extension-injected message) or intercept the person's input.
+test('generated Pi bridge reports a submitted prompt as UserPromptSubmit', async (t) => {
+  const { source } = await installedPiBridge(t);
+
+  await t.test('posts the raw input text, and says it cannot read a response', async () => {
+    const bridge = runBridge(source);
+    const text = 'the whole wake, 900 characters of it, ending in the tail';
+    const returned = bridge.handlers.get('input')({ text, source: 'interactive' });
+    await bridge.flush();
+    assert.equal(returned, undefined, 'the input must pass through untouched');
+    assert.deepEqual(bridge.frames, [{
+      hook_event_name: 'UserPromptSubmit',
+      prompt: text,
+      no_hook_response: true,
+      agent_id: 'pi-bridge-test'
+    }]);
+  });
+
+  await t.test('reports rpc prompts too: an API line is still a line taken', async () => {
+    const bridge = runBridge(source);
+    bridge.handlers.get('input')({ text: 'from an rpc caller', source: 'rpc' });
+    await bridge.flush();
+    assert.equal(bridge.frames.length, 1);
+    assert.equal(bridge.frames[0].prompt, 'from an rpc caller');
+  });
+
+  await t.test('never proves a message Pi injected itself', async () => {
+    const bridge = runBridge(source);
+    bridge.handlers.get('input')({ text: 'pi auto-continue', source: 'extension' });
+    await bridge.flush();
+    assert.deepEqual(bridge.frames, []);
+  });
+
+  await t.test('never proves an empty or absent text', async () => {
+    const bridge = runBridge(source);
+    for (const ev of [null, undefined, {}, { text: '' }, { text: null }, { text: 7 }]) {
+      assert.equal(bridge.handlers.get('input')(ev), undefined);
+    }
+    await bridge.flush();
+    assert.deepEqual(bridge.frames, []);
+  });
+
+  await t.test('stays silent without a socket, like every other event', async () => {
+    const bridge = runBridge(source, { withoutSocket: true });
+    bridge.handlers.get('input')({ text: 'no socket here', source: 'interactive' });
+    await bridge.flush();
+    assert.deepEqual(bridge.frames, []);
+    assert.equal(bridge.connections(), 0);
+  });
+});

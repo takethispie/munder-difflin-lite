@@ -70,6 +70,10 @@ interface HookPayload {
   output?: number;
   cache_read?: number;
   cache_creation?: number;
+  /** The bridge CANNOT read a hook response (pi's one-way POST). Set by the bridge
+   *  itself: it says "this event is real, but do not spend a steer or a roster line
+   *  on it". Absent means the bridge can, which is every other shim. */
+  no_hook_response?: boolean;
 }
 
 /** Live health of the hook socket — the ONE endpoint every lifecycle hook,
@@ -750,12 +754,22 @@ export class HookServer {
       }
     }
 
+    // CAN THIS BRIDGE HEAR US BACK? A hook response is only worth building for a
+    // bridge that reads it. Pi's extension is a one-way POST: it sends the payload
+    // and hangs up, so anything returned is written into a socket nobody reads. Its
+    // bridge says so with `no_hook_response` (main/hive.ts PI_EXTENSION). Without
+    // this guard, giving pi the UserPromptSubmit it was missing (1 Dec 2026) would
+    // have started CONSUMING operator steers into responses that are never read —
+    // silently dropping guidance that had until then stayed queued, and the roster
+    // line would be rebuilt for every pi prompt to the same end.
+    const canRespond = p.no_hook_response !== true;
+
     // 7C.2 — mid-run steering: inject queued operator guidance as context on the
     // next eligible hook (no fragile typing into the TUI). Delivered once.
     // Merged with the roster line below so the two injections never displace each
     // other (only ONE additionalContext can be returned per hook).
     let steer: string | null = null;
-    if ((event === 'UserPromptSubmit' || event === 'PostToolUse') && agentId && this.control) {
+    if (canRespond && (event === 'UserPromptSubmit' || event === 'PostToolUse') && agentId && this.control) {
       steer = this.control.takeSteer(agentId) ?? null;
       if (steer) this.steersOut.set(p, { agentId, event, text: steer });
     }
@@ -766,7 +780,7 @@ export class HookServer {
     // additionalContext at the start of each session and on every prompt, so god
     // knows the floor all the time instead of only when it remembers to Read.
     // God-only and one line — every other agent is unaffected.
-    const wantsRoster = (event === 'SessionStart' || event === 'UserPromptSubmit')
+    const wantsRoster = canRespond && (event === 'SessionStart' || event === 'UserPromptSubmit')
       && !!agentId && this.hive.isGod(agentId);
     // Hand the roster the LIVE context-window occupancy (contextById) so each
     // agent line can carry a `ctx NN%` — god then sees whose context is nearly

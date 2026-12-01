@@ -5238,6 +5238,30 @@ function register(pi) {
     });
     pi.on('tool_result', function (ev) { post(piToolPayload('PostToolUse', ev)); });
     pi.on('agent_end', function () { post({ hook_event_name: 'Stop' }); });
+    // THE PROMPT'S OWN PROOF (founder, 1 Dec 2026). Pi was the one engine with a
+    // lifecycle event left unwired: it posted Stop and nothing else, so the
+    // submitter had no UserPromptSubmit to match a typed line against and no
+    // PROMPT_TAKEN_EVENT to read a press as taken. Every wake longer than ~800
+    // characters then ended unconfirmed (23 of 31 submits in one hive log: all
+    // ≥829 chars, every proved one ≤829), and the person was shown "mail was typed
+    // to Kevin with no sign it was taken" for mail that had in fact arrived — the
+    // screen race (see it in the box, then gone twice) was the only proof left, and
+    // a long paste paints slower than the 240 ms submit delay. Worse, pi's own Stop
+    // arriving near a press matched the submitter's misfire guard (activity seen,
+    // no prompt-taken event) and aborted the attempt as if the Enter had gone into
+    // a dialog.
+    //
+    // The input event fires on the raw text before skill/template expansion, which is
+    // exactly what was typed into the box. Extension-injected messages are skipped:
+    // they are Pi's own, and posting them would close a person's open permission
+    // prompt and prove sends nobody made.
+    pi.on('input', function (ev) {
+      var text = piField(ev, 'text');
+      var source = piField(ev, 'source');
+      if (source === 'extension') return undefined;
+      if (typeof text === 'string' && text) post({ hook_event_name: 'UserPromptSubmit', prompt: text, no_hook_response: true });
+      return undefined;
+    });
     return true;
   } catch (e) { return false; }
 }
